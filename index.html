@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STS Invest</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f0a500;
+    --gold-light: #ffd166;
+    --dark: #0a0a0f;
+    --dark2: #13131e;
+    --dark3: #1c1c2e;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --green: #00e096;
+    --card: #16162a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', 'Noto Sans Ethiopic', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: rgba(10,10,15,0.97);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    border-bottom: 1px solid rgba(240,165,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--text); }
+
+  .nav-links { display: flex; gap: 12px; }
+
+  .nav-links a {
+    text-decoration: none;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-outline {
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-outline:hover { background: rgba(240,165,0,0.1); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #c98500);
+    color: #000;
+  }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(240,165,0,0.4); }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 6%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(240,165,0,0.10) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    background: linear-gradient(to top, var(--dark), transparent);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(240,165,0,0.12);
+    border: 1px solid rgba(240,165,0,0.3);
+    color: var(--gold);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.8;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #c98500);
+    color: #000;
+    padding: 17px 50px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(240,165,0,0.35);
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(240,165,0,0.5); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--dark2);
+    border-top: 1px solid rgba(240,165,0,0.12);
+    border-bottom: 1px solid rgba(240,165,0,0.12);
+    padding: 13px 0;
+    overflow: hidden;
+  }
+
+  .ticker-wrap { display: flex; overflow: hidden; }
+
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+  .ticker-item .phone { color: var(--text); }
+  .ticker-item .amount { color: var(--green); font-weight: 700; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(240,165,0,0.08);
+    border-bottom: 1px solid rgba(240,165,0,0.12);
+  }
+
+  .stat-box {
+    background: var(--dark2);
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .stat-num {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+  }
+
+  /* PLANS */
+  .section { padding: 90px 6%; }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 55px;
+  }
+
+  .section-title h2 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .section-title p {
+    color: var(--muted);
+    font-size: 15px;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .plan-card {
+    background: var(--card);
+    border: 1px solid rgba(240,165,0,0.12);
+    border-radius: 14px;
+    padding: 28px 18px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .plan-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .plan-card:hover { border-color: rgba(240,165,0,0.4); transform: translateY(-5px); box-shadow: 0 15px 45px rgba(240,165,0,0.12); }
+  .plan-card:hover::before { opacity: 1; }
+
+  .plan-card.popular {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #1e1b08, var(--card));
+  }
+  .plan-card.popular::before { opacity: 1; }
+
+  .popular-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--gold);
+    color: #000;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .plan-level { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .plan-price { font-size: 22px; font-weight: 900; color: var(--gold); margin-bottom: 16px; }
+  .plan-profit { font-size: 30px; font-weight: 900; color: var(--green); margin-bottom: 2px; }
+  .plan-profit-label { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .plan-duration { font-size: 12px; color: var(--muted); margin-bottom: 20px; padding: 5px 10px; background: rgba(255,255,255,0.04); border-radius: 4px; display: inline-block; }
+
+  .plan-btn {
+    display: block;
+    background: linear-gradient(135deg, var(--gold), #c98500);
+    color: #000;
+    padding: 11px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+  }
+  .plan-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* REFERRAL */
+  .referral-section {
+    background: var(--dark2);
+    border-top: 1px solid rgba(240,165,0,0.1);
+    border-bottom: 1px solid rgba(240,165,0,0.1);
+    padding: 90px 6%;
+  }
+
+  .referral-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+  }
+
+  .referral-inner h2 { font-size: 34px; font-weight: 900; margin-bottom: 16px; }
+  .referral-inner p { color: var(--muted); line-height: 1.8; margin-bottom: 28px; font-family: 'Noto Sans Ethiopic', sans-serif; font-size: 15px; }
+
+  .referral-graphic {
+    background: linear-gradient(135deg, rgba(240,165,0,0.08), rgba(0,224,150,0.05));
+    border: 1px solid rgba(240,165,0,0.2);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .ref-icon { font-size: 64px; margin-bottom: 16px; }
+  .ref-stat { font-size: 38px; font-weight: 900; color: var(--gold); }
+  .ref-label { font-size: 14px; color: var(--muted); font-family: 'Noto Sans Ethiopic', sans-serif; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 90px 6%; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--card);
+    border: 1px solid rgba(240,165,0,0.1);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(240,165,0,0.3); }
+
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-text { color: var(--muted); line-height: 1.7; margin-bottom: 18px; font-family: 'Noto Sans Ethiopic', sans-serif; font-size: 14px; }
+  .testimonial-author { font-weight: 700; font-size: 14px; color: var(--gold); }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 6%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(240,165,0,0.08) 0%, transparent 70%);
+  }
+
+  .cta-section h2 { font-size: 42px; font-weight: 900; margin-bottom: 16px; position: relative; }
+  .cta-section p { color: var(--muted); font-size: 16px; margin-bottom: 36px; position: relative; font-family: 'Noto Sans Ethiopic', sans-serif; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(240,165,0,0.12);
+    padding: 50px 6% 30px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 14px; }
+  .footer-brand p { color: var(--muted); font-size: 14px; line-height: 1.7; font-family: 'Noto Sans Ethiopic', sans-serif; }
+
+  .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-col p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--dark3);
+    border: 1px solid rgba(240,165,0,0.25);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+  .modal p { color: var(--muted); font-size: 14px; margin-bottom: 28px; font-family: 'Noto Sans Ethiopic', sans-serif; }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+  .modal-close:hover { color: var(--text); }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .form-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(240,165,0,0.2);
+    border-radius: 7px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: var(--gold); }
+  .form-group input::placeholder { color: var(--muted); }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), #c98500);
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+  .form-submit:hover { opacity: 0.88; }
+
+  .modal-switch { text-align: center; margin-top: 18px; font-size: 14px; color: var(--muted); font-family: 'Noto Sans Ethiopic', sans-serif; }
+  .modal-switch a { color: var(--gold); cursor: pointer; font-weight: 700; text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .referral-inner { grid-template-columns: 1fr; gap: 40px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+    .plans-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    nav .logo { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo">STS<span> Invest</span></a>
+  <div class="nav-links">
+    <a class="btn-outline" onclick="openModal('login')">Login</a>
+    <a class="btn-gold" onclick="openModal('register')">Register</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Smart VIP Investment Platform</div>
+    <h1>VIP ደረጃዎን ያሳድጉ<br><span class="highlight">ዕለታዊ ገቢ ያግኙ</span></h1>
+    <p>STS Invest ላይ ይቀላቀሉ እና ከሚቀርቡት ልዩ VIP ፕላኖቻችን ተጠቀሙ። ደህንነቱ የተጠበቀ፣ ቀላል እና አስተማማኝ።</p>
+    <a class="hero-btn" onclick="openModal('register')">አሁን ይጀምሩ →</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-box">
+    <span class="stat-num" id="stat1">0</span>
+    <span class="stat-label">ጠቅላላ ተቀማጭ (ብር)</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num" id="stat2">0</span>
+    <span class="stat-label">አባላት</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num" id="stat3">0</span>
+    <span class="stat-label">ጠቅላላ ክፍያ (ብር)</span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-num">1 ዓ/ም</span>
+    <span class="stat-label">የስራ ልምድ</span>
+  </div>
+</div>
+
+<!-- PLANS -->
+<section class="section">
+  <div class="section-title">
+    <h2>የ VIP ፕላኖቻችን</h2>
+    <p>ለእርስዎ የሚስማማ ፕላን ይምረጡ እና ዕለታዊ ትርፍ ያግኙ</p>
+  </div>
+  <div class="plans-grid" id="plansGrid"></div>
+</section>
+
+<!-- REFERRAL -->
+<div class="referral-section">
+  <div class="referral-inner">
+    <div>
+      <h2>Referral ፕሮግራም</h2>
+      <p>ጓደኞቻችሁን ጋብዙ እና ከእያንዳንዱ ሰው ኢንቨስትመንት ላይ ኮሚሽን ያግኙ። ሲቀላቀሉ ልዩ ሪፈራል ሊንክ ይሰጥዎታል።</p>
+      <a class="hero-btn" onclick="openModal('register')" style="font-size:14px; padding:13px 36px;">አሁን ይቀላቀሉ →</a>
+    </div>
+    <div class="referral-graphic">
+      <div class="ref-icon">🤝</div>
+      <div class="ref-stat">10%</div>
+      <div class="ref-label">ከጓደኞቻዎ ኢንቨስትመንት ላይ ኮሚሽን</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-title">
+    <h2>ደምበኞቻችን ይናገራሉ</h2>
+    <p>ሺዎች ቀድሞ ትርፍ እያጎናጸፉ ነው</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"ጥሩ እና አትራፊ ፕላትፎርም ነው። ክፍያ ሁልጊዜ በወቅቱ ይደርሳል።"</div>
+      <div class="testimonial-author">— ያሬድ ተ.</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"ክፍያ በወቅቱ ቶሎ መከፈሉ ደስ ይላል። STS በጣም ታምናለሁ።"</div>
+      <div class="testimonial-author">— ሚኪያስ አ.</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"ለአጠቃቀም ቀላል መሆኑ ተመችቶኛል። ሁሉም ሰው ይቀላቀል!"</div>
+      <div class="testimonial-author">— አለማየሁ ሰ.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>ዛሬ ይጀምሩ</h2>
+  <p>መለያ ይፍጠሩ እና ወዲያው ኢንቨስት ማድረግ ይጀምሩ</p>
+  <a class="hero-btn" onclick="openModal('register')" style="position:relative;">መለያ ይፍጠሩ →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">STS<span style="color:var(--text)"> Invest</span></span>
+      <p>VIP ፕላኖቻችን ከዕለቱ ትርፍ ጋር ኢንቨስትመንትዎን ያሳድጉ። ደህንነቱ የተጠበቀ፣ ቀላል እና አስተማማኝ።</p>
+    </div>
+    <div class="footer-col">
+      <h4>አድራሻ</h4>
+      <p>Email: support@stsinvest.com<br><br>Phone: +251 900 000 000</p>
+    </div>
+    <div class="footer-col">
+      <h4>ፈጣን ሊንኮች</h4>
+      <p style="cursor:pointer;" onclick="openModal('login')">Login<br><br></p>
+      <p style="cursor:pointer;" onclick="openModal('register')">Register</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 STS Investment Group. All rights reserved.</div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2>እንኳን ደህና መጡ</h2>
+    <p>መለያዎን ለመክፈት ያስገቡ</p>
+    <div class="form-group">
+      <label>ስልክ ቁጥር</label>
+      <input type="tel" placeholder="09XX XXX XXX">
+    </div>
+    <div class="form-group">
+      <label>የይለፍ ቃል</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="form-submit">Login</button>
+    <div class="modal-switch">መለያ የለዎትም? <a onclick="switchModal('login','register')">Register ያድርጉ</a></div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register')">✕</button>
+    <h2>ይቀላቀሉ</h2>
+    <p>አዲስ መለያ ይፍጠሩ እና ኢንቨስትመንት ይጀምሩ</p>
+    <div class="form-group">
+      <label>ሙሉ ስም</label>
+      <input type="text" placeholder="ስምዎን ያስገቡ">
+    </div>
+    <div class="form-group">
+      <label>ስልክ ቁጥር</label>
+      <input type="tel" placeholder="09XX XXX XXX">
+    </div>
+    <div class="form-group">
+      <label>የይለፍ ቃል</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <div class="form-group">
+      <label>Referral ኮድ (አማራጭ)</label>
+      <input type="text" placeholder="REF-XXXXXX">
+    </div>
+    <button class="form-submit">Register</button>
+    <div class="modal-switch">መለያ አለዎ? <a onclick="switchModal('register','login')">Login ያድርጉ</a></div>
+  </div>
+</div>
+
+<script>
+  // Plans data
+  const plans = [
+    { level: 1, price: 500, popular: false },
+    { level: 2, price: 1000, popular: false },
+    { level: 3, price: 1300, popular: true },
+    { level: 4, price: 2000, popular: false },
+    { level: 5, price: 2500, popular: false },
+    { level: 6, price: 3000, popular: false },
+    { level: 7, price: 5000, popular: false },
+    { level: 8, price: 7000, popular: false },
+    { level: 9, price: 10000, popular: false },
+    { level: 10, price: 13000, popular: false },
+    { level: 11, price: 15000, popular: false },
+    { level: 12, price: 20000, popular: false },
+    { level: 13, price: 25000, popular: false },
+    { level: 14, price: 36000, popular: false },
+    { level: 15, price: 50000, popular: false },
+  ];
+
+  const grid = document.getElementById('plansGrid');
+  plans.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'plan-card' + (p.popular ? ' popular' : '');
+    card.innerHTML = `
+      ${p.popular ? '<span class="popular-badge">⭐ ተወዳጅ</span>' : ''}
+      <div class="plan-level">Level ${p.level}</div>
+      <div class="plan-price">${p.price.toLocaleString()} ብር</div>
+      <div class="plan-profit">3.30%</div>
+      <div class="plan-profit-label">ዕለታዊ ትርፍ</div>
+      <div class="plan-duration">⏱ 365 ቀናት</div>
+      <button class="plan-btn" onclick="openModal('login')">Login ያድርጉ</button>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Ticker
+  const deposits = [
+    ['0701****16','5,000'],['0912****86','15,000'],['0916****29','9,000'],
+    ['0923****82','15,000'],['0911****18','12,000'],['0915****22','7,000'],
+    ['0913****12','7,000'],['0702****26','3,500'],['0931****86','3,500'],
+    ['0754****81','9,000'],['0922****99','3,500'],['0911****92','3,500'],
+  ];
+  const track = document.getElementById('ticker');
+  const items = [...deposits, ...deposits].map(([phone, amt]) =>
+    `<span class="ticker-item"><span class="phone">${phone}</span> deposited <span class="amount">${amt} ብር</span></span>`
+  ).join('');
+  track.innerHTML = items;
+
+  // Stats counter
+  function animateCount(id, target, prefix='', suffix='') {
+    let start = 0;
+    const el = document.getElementById(id);
+    const step = target / 80;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = prefix + Math.floor(start).toLocaleString() + suffix;
+    }, 20);
+  }
+  animateCount('stat1', 12000000);
+  animateCount('stat2', 1080);
+  animateCount('stat3', 11375110);
+
+  // Modals
+  function openModal(type) {
+    document.getElementById(type + 'Modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(type) {
+    document.getElementById(type + 'Modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function switchModal(from, to) {
+    closeModal(from);
+    setTimeout(() => openModal(to), 150);
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>
